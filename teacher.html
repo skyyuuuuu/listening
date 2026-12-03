@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>老師分析｜英聽練習</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="teacher">
+<header class="topbar">
+  <div class="wrap wide topbar-inner">
+    <a class="brand" href="index.html" id="siteTitle">英聽練習</a>
+    <span class="progress-pill">老師分析</span>
+  </div>
+</header>
+<main class="wrap wide">
+  <section class="card controls" id="controls">
+    <div class="ctl"><label for="tSet">題組</label><select id="tSet"></select></div>
+    <div class="ctl"><label for="tKey">密碼</label><input id="tKey" type="password" autocomplete="current-password" placeholder="Code.gs 裡設定的密碼"></div>
+    <div class="ctl ctl-btn"><button class="btn btn-primary" id="tLoad" type="button">載入資料</button></div>
+  </section>
+  <section class="card controls" id="filters" hidden>
+    <div class="ctl"><label for="tCls">班級</label><select id="tCls"></select></div>
+    <div class="ctl"><label for="tAtt">作答次數</label>
+      <select id="tAtt">
+        <option value="first">每人第一次</option>
+        <option value="last">每人最新一次</option>
+        <option value="all">全部紀錄</option>
+      </select></div>
+    <div class="ctl"><label for="tSort">題目排序</label>
+      <select id="tSort">
+        <option value="no">依題號</option>
+        <option value="rate">答對率低到高</option>
+      </select></div>
+  </section>
+  <div id="out"><p class="muted center pad">選擇題組並輸入密碼後按「載入資料」。</p></div>
+</main>
+<script src="config.js"></script>
+<script src="sets/index.js"></script>
+<script src="assets/teacher.js"></script>
+</body>
+</html>

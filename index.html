@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英聽練習</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand" id="siteTitle">英聽練習</span></div></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">會考英聽格式</p>
+    <h1>選一回開始練習</h1>
+    <p class="muted">每題音檔只能播放固定次數，請戴上耳機、在安靜的地方作答。</p>
+  </section>
+  <ul class="set-list" id="setList"></ul>
+</main>
+<script src="config.js"></script>
+<script src="sets/index.js"></script>
+<script>
+(function () {
+  var cfg = window.LP_CONFIG || {};
+  var title = cfg.SITE_TITLE || '英聽練習';
+  document.title = title;
+  document.getElementById('siteTitle').textContent = title;
+  var list = document.getElementById('setList');
+  var sets = window.LP_SETS || [];
+  if (!sets.length) { list.innerHTML = '<li class="empty">目前還沒有題組。</li>'; return; }
+  sets.forEach(function (s) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.className = 'set-card';
+    a.href = 'quiz.html?set=' + encodeURIComponent(s.id);
+    var t = document.createElement('span'); t.className = 'set-title'; t.textContent = s.title;
+    var m = document.createElement('span'); m.className = 'set-meta';
+    m.textContent = [s.date, s.count ? s.count + ' 題' : '', s.note || ''].filter(Boolean).join(' · ');
+    var arrow = document.createElement('span'); arrow.className = 'set-arrow'; arrow.textContent = '→';
+    a.appendChild(t); a.appendChild(m); a.appendChild(arrow);
+    li.appendChild(a); list.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
